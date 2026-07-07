@@ -1,0 +1,452 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-jspm-bg text-slate-800 antialiased;
+    font-family: 'Outfit', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-2xl shadow-sm border border-gray-100 p-5;
+  }
+
+  .input {
+    @apply w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-jspm-blue/30 focus:border-jspm-blue bg-white placeholder-gray-400 transition-all;
+  }
+
+  .btn-primary {
+    @apply flex items-center justify-center gap-2 px-4 py-2.5 bg-jspm-blue text-white rounded-xl text-sm font-semibold hover:bg-jspm-blue/90 active:scale-95 transition-all shadow-sm disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply flex items-center justify-center gap-2 px-4 py-2.5 bg-gray-100 text-gray-700 rounded-xl text-sm font-semibold hover:bg-gray-200 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-danger {
+    @apply flex items-center justify-center gap-2 px-4 py-2.5 bg-red-500 text-white rounded-xl text-sm font-semibold hover:bg-red-600 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .badge-present {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700;
+  }
+
+  .badge-absent {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-600;
+  }
+}
+
+/* Prevent main content scrolling when a modal or overlay is open */
+body:has(.fixed.inset-0) .main-content-area {
+  overflow: hidden !important;
+}
+
+/* Global Modern Thin Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1; /* slate-300 */
+  border-radius: 9999px;
+  border: 1px solid transparent;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8; /* slate-400 */
+}
+
+/* Firefox Support */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+/* Custom Scrollbar Utility */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(156, 163, 175, 0.4);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(156, 163, 175, 0.6);
+}
+
+/* Custom Animations for Landing Page */
+@keyframes scaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-scaleUp {
+  animation: scaleUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(1.5deg);
+  }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animation-delay-100 {
+  animation-delay: 100ms;
+}
+
+.animation-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animation-delay-300 {
+  animation-delay: 300ms;
+}
+
+/* Marquee Animation for active system announcements */
+@keyframes marquee {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+.animate-marquee {
+  display: inline-block;
+  animation: marquee 20s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Seamless infinite horizontal scrolling marquee */
+@keyframes scrollMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-scrollMarquee {
+  display: flex;
+  animation: scrollMarquee 35s linear infinite;
+}
+.animate-scrollMarquee:hover {
+  animation-play-state: paused;
+}
+
+/* Glowing shadow pulsing animation for primary actions */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 4px 15px rgba(234, 88, 12, 0.2), 0 0 0 0px rgba(234, 88, 12, 0.1);
+  }
+  50% {
+    box-shadow: 0 12px 30px rgba(234, 88, 12, 0.45), 0 0 0 6px rgba(234, 88, 12, 0.0);
+  }
+}
+
+.animate-pulseGlow {
+  animation: pulseGlow 2.5s infinite;
+}
+
+/* Simulator keyframes & utilities */
+@keyframes laserSweep {
+  0%, 100% {
+    top: 5%;
+  }
+  50% {
+    top: 95%;
+  }
+}
+.animate-laserSweep {
+  animation: laserSweep 3s ease-in-out infinite;
+}
+
+@keyframes laserPulse {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+.animate-laserPulse {
+  animation: laserPulse 1.5s infinite;
+}
+
+@keyframes terminalBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+.animate-terminalBlink {
+  animation: terminalBlink 1s infinite;
+}
+
+@keyframes gridMove {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 40px 40px;
+  }
+}
+.animate-gridMove {
+  animation: gridMove 20s linear infinite;
+  background-size: 20px 20px;
+  background-image: linear-gradient(to right, rgba(249, 115, 22, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(249, 115, 22, 0.05) 1px, transparent 1px);
+}
+
+@keyframes progressPulse {
+  0%, 100% {
+    stroke-dashoffset: 280;
+  }
+  50% {
+    stroke-dashoffset: 0;
+  }
+}
+.animate-progressPulse {
+  animation: progressPulse 5s ease-in-out infinite;
+}
+
+/* Mesh background orbs and reveal transitions */
+.orb {
+  position: fixed; border-radius: 50%;
+  filter: blur(80px); pointer-events: none; z-index: 0;
+  animation: orbFloat linear infinite;
+}
+.orb1 { width:480px;height:480px;background:rgba(249,115,22,0.06);top:-120px;left:-100px;animation-duration:20s; }
+.orb2 { width:360px;height:360px;background:rgba(251,191,36,0.05);top:30%;right:-80px;animation-duration:25s;animation-delay:-8s; }
+.orb3 { width:300px;height:300px;background:rgba(249,115,22,0.04);bottom:10%;left:10%;animation-duration:18s;animation-delay:-4s; }
+
+@keyframes orbFloat {
+  0%,100% { transform: translateY(0) scale(1); }
+  33%      { transform: translateY(-40px) scale(1.05); }
+  66%      { transform: translateY(20px) scale(0.97); }
+}
+
+/* Scroll reveal animations */
+.r {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.r.visible {
+  opacity: 1;
+  transform: none;
+}
+.r-l {
+  opacity: 0;
+  transform: translateX(-35px);
+  transition: opacity 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.r-l.visible {
+  opacity: 1;
+  transform: none;
+}
+.r-r {
+  opacity: 0;
+  transform: translateX(35px);
+  transition: opacity 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.r-r.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Mesh background styles matching orange/amber/slate-50 theme coordinates */
+.mesh-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 10%, rgba(249, 115, 22, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 80% 20%, rgba(251, 191, 36, 0.08) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 40% at 50% 90%, rgba(249, 115, 22, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 90% 70%, rgba(251, 191, 36, 0.04) 0%, transparent 55%),
+    #f8fafc;
+  pointer-events: none;
+}
+.mesh-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(249, 115, 22, 0.03) 1px, transparent 0);
+  background-size: 36px 36px;
+}
+
+/* Floating particles animation */
+@keyframes floatBubble {
+  0% {
+    transform: translateY(110vh) translateX(0) scale(0.8);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.45;
+  }
+  90% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(-20vh) translateX(80px) scale(1.4);
+    opacity: 0;
+  }
+}
+.floating-bubble {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  animation: floatBubble infinite linear;
+}
+
+/* Premium gradient headline text flow */
+@keyframes textGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.animate-text-gradient {
+  background-size: 200% auto;
+  animation: textGradient 5s ease infinite;
+}
+
+/* Card premium visual styles */
+.card-premium {
+  position: relative;
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(20px) saturate(190%);
+  -webkit-backdrop-filter: blur(20px) saturate(190%);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+.card-premium::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(234, 88, 12, 0.06), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.card-premium:hover {
+  transform: translateY(-6px);
+  border-color: rgba(234, 88, 12, 0.35);
+  box-shadow: 0 20px 40px rgba(234, 88, 12, 0.08);
+}
+.card-premium:hover::before {
+  opacity: 1;
+}
+
+/* Dynamic shine sweeps */
+.shine-sweep {
+  position: relative;
+  overflow: hidden;
+}
+.shine-sweep::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -150%;
+  width: 50%; height: 100%;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transform: skewX(-25deg);
+  transition: 0.85s;
+  pointer-events: none;
+}
+.shine-sweep:hover::after {
+  left: 150%;
+  transition: 0.85s;
+}
+
+/* Mouse-tracking background glow */
+.cursor-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    550px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
+    rgba(234, 88, 12, 0.035),
+    transparent 80%
+  );
+}
+
+/* 3D Spin and Floating animations for wireframe geometries */
+@keyframes spin3D {
+  0% {
+    transform: perspective(600px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  100% {
+    transform: perspective(600px) rotateX(360deg) rotateY(360deg) rotateZ(360deg);
+  }
+}
+
+.animate-spin-3d {
+  animation: spin3D 25s linear infinite;
+  transform-style: preserve-3d;
+}
+
+.animate-spin-3d-reverse {
+  animation: spin3D 30s linear infinite reverse;
+  transform-style: preserve-3d;
+}
+

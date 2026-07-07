@@ -1,0 +1,315 @@
+{
+  "info": {
+    "_postman_id": "f548986c-29a0-4a09-97ca-1656dec3eb96",
+    "name": "Attendly API Collection",
+    "description": "Comprehensive Postman API Collection for Attendly SAAS & Tenant isolation endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "SaaS (Public)",
+      "item": [
+        {
+          "name": "Create Custom Plan Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/saas/custom-request",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "saas",
+                "custom-request"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Support Ticket",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/saas/support-ticket",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "saas",
+                "support-ticket"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Razorpay Key",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/saas/razorpay-key",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "saas",
+                "razorpay-key"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Saas Signup",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/saas/signup",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "saas",
+                "signup"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"JPSM College\",\n  \"slug\": \"jpsm\",\n  \"admin_name\": \"Dr. Patil\",\n  \"admin_email\": \"admin@jpsm.com\",\n  \"admin_password\": \"Password123\",\n  \"plan_tier\": \"starter\",\n  \"plan_duration\": \"monthly\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Demo Session",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/saas/tenant/demo/create-session",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "saas",
+                "tenant",
+                "demo",
+                "create-session"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Tenant Schema",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/saas/tenant/:slug/delete",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "saas",
+                "tenant",
+                ":slug",
+                "delete"
+              ],
+              "variable": [
+                {
+                  "key": "slug",
+                  "value": "{{tenant_slug}}"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Saas Tenant Status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/saas/tenant/:slug/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "saas",
+                "tenant",
+                ":slug",
+                "status"
+              ],
+              "variable": [
+                {
+                  "key": "slug",
+                  "value": "{{tenant_slug}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reset Demo Tenant",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/saas/tenant/demo/reset",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "saas",
+                "tenant",
+                "demo",
+                "reset"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Root",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": []
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "superadmin_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tenant_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tenant_slug",
+      "value": "jpsm",
+      "type": "string"
+    }
+  ]
+}

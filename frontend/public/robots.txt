@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+Allow: /signup
+Allow: /login
+Allow: /collavio_favicon.svg
+Allow: /admin_dashboard_preview.png
+Allow: /hod_dashboard_preview.png
+Allow: /teacher_dashboard_preview.png
+Allow: /student_dashboard_preview.png
+Allow: /attendly_hero_slider_*.png
+Disallow: /t/
+Disallow: /admin/
+Disallow: /hod/
+Disallow: /teacher/
+Disallow: /student/
+
+Sitemap: https://attendly.com/sitemap.xml
